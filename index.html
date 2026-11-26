@@ -1,423 +1,514 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lojas Americanas - Início</title>
-    <style>
-        /* ==========================================
-           CONFIGURAÇÕES GERAIS E RESET CSS
-           ========================================== */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>americanas - tudo, a toda hora, em qualquer lugar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: #ffffff;
-            color: #333333;
-            line-height: 1.6;
-        }
+  body {
+    font-family: 'Nunito', 'Segoe UI', Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.5;
+  }
 
-        /* ==========================================
-           CABEÇALHO
-           ========================================== */
-        header {
-            background-color: #e60014;
-            color: #ffffff;
-            padding: 25px 20px;
-            text-align: center;
-        }
+  /* ---------- CABEÇALHO ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #e60014;
+    color: #fff;
+    padding: 16px 24px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.18);
+  }
 
-        header h1 {
-            font-size: 32px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
+  .header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
 
-        header p {
-            font-size: 16px;
-        }
+  .logo-americanas {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    text-transform: lowercase;
+    line-height: 1;
+    text-decoration: none;
+    color: #fff;
+  }
 
-        /* ==========================================
-           LAYOUT PRINCIPAL (GRADE: SIDEBAR + CONTEÚDO)
-           ========================================== */
-        main {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
+  .logo-americanas span {
+    display: inline-block;
+    background-color: #fff;
+    color: #e60014;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 12px;
+    margin-left: 6px;
+    vertical-align: middle;
+    letter-spacing: 0;
+  }
 
-        .loja-layout {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 30px;
-            align-items: start;
-        }
+  .barra-busca { flex: 1; max-width: 520px; display: flex; }
 
-        /* ==========================================
-           ESTILO DOS DROPDOWNS LATERAIS (<details>)
-           ========================================== */
-        .menu-lateral, .banner-comercial-wrapper {
-            background-color: #fff9f9;
-            border: 1px solid #ffcccc;
-            border-left: 5px solid #e60014;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-        }
+  .barra-busca input {
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px 0 0 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    outline: none;
+  }
 
-        .menu-lateral details, .banner-comercial-wrapper details {
-            width: 100%;
-        }
+  .barra-busca button {
+    background-color: #fff;
+    color: #e60014;
+    border: none;
+    padding: 0 16px;
+    border-radius: 0 8px 8px 0;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+  }
 
-        .menu-lateral summary, .banner-comercial-wrapper summary {
-            color: #e60014;
-            font-weight: bold;
-            font-size: 0.95rem;
-            cursor: pointer;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 2px;
-        }
+  .subtitulo-topo { font-size: 13px; font-weight: 700; opacity: .95; }
 
-        .menu-lateral details[open] summary, 
-        .banner-comercial-wrapper details[open] summary {
-            border-bottom: 1px solid #ffcccc;
-            margin-bottom: 8px;
-            padding-bottom: 5px;
-        }
+  /* ---------- LAYOUT ---------- */
+  main { max-width: 1200px; margin: 28px auto; padding: 0 20px; }
 
-        /* Remove a seta padrão do navegador */
-        .menu-lateral summary::-webkit-details-marker,
-        .banner-comercial-wrapper summary::-webkit-details-marker {
-            display: none;
-        }
+  .loja-layout {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
 
-        /* Seta personalizada que gira ao abrir */
-        .menu-lateral summary::after,
-        .banner-comercial-wrapper summary::after {
-            content: '▼';
-            font-size: 0.75rem;
-            transition: transform 0.2s ease;
-        }
+  /* ---------- SIDEBAR / DROPDOWNS ---------- */
+  .menu-lateral,
+  .banner-comercial-wrapper {
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    border-left: 5px solid #e60014;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.04);
+  }
 
-        .menu-lateral details[open] summary::after,
-        .banner-comercial-wrapper details[open] summary::after {
-            transform: rotate(180deg);
-        }
+  .menu-lateral details,
+  .banner-comercial-wrapper details { width: 100%; }
 
-        /* Links internos do menu de navegação */
-        .menu-lateral ul {
-            list-style: none;
-            padding-top: 5px;
-        }
+  .menu-lateral summary,
+  .banner-comercial-wrapper summary {
+    color: #e60014;
+    font-weight: 800;
+    font-size: .98rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 2px;
+  }
 
-        .menu-lateral ul li {
-            margin-bottom: 6px;
-        }
+  .menu-lateral summary::-webkit-details-marker,
+  .banner-comercial-wrapper summary::-webkit-details-marker { display: none; }
 
-        .menu-lateral ul li a {
-            color: #444444;
-            text-decoration: none;
-            font-size: 0.9rem;
-            display: block;
-            padding: 5px 8px;
-            border-radius: 4px;
-            transition: background-color 0.2s, color 0.2s;
-        }
+  .menu-lateral summary::after,
+  .banner-comercial-wrapper summary::after {
+    content: '▼';
+    font-size: .7rem;
+    transition: transform .2s ease;
+  }
 
-        .menu-lateral ul li a:hover {
-            color: #e60014;
-            background-color: #ffe6e6;
-        }
+  .menu-lateral details[open] summary::after,
+  .banner-comercial-wrapper details[open] summary::after { transform: rotate(180deg); }
 
-        /* ==========================================
-           ÁREA DE ANÚNCIOS COMERCIAIS COM BOTÃO X
-           ========================================== */
-        .banner-comercial {
-            position: relative;
-            background-color: #f8f9fa;
-            border: 1px dashed #cccccc;
-            border-radius: 6px;
-            padding: 10px;
-            text-align: center;
-            margin-top: 5px;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
+  .menu-lateral details[open] summary,
+  .banner-comercial-wrapper details[open] summary {
+    border-bottom: 1px solid #f0f0f0;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+  }
 
-        .banner-comercial-wrapper.fechado {
-            opacity: 0;
-            transform: scale(0.9);
-            display: none;
-        }
+  .menu-lateral ul { list-style: none; padding-top: 4px; }
+  .menu-lateral ul li { margin-bottom: 5px; }
 
-        .btn-fechar {
-            position: absolute;
-            top: 4px;
-            right: 6px;
-            background: #e60014;
-            color: #ffffff;
-            border: none;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            font-size: 11px;
-            font-weight: bold;
-            line-height: 20px;
-            text-align: center;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-            transition: background-color 0.2s, transform 0.1s;
-        }
+  .menu-lateral ul li a {
+    color: #333;
+    text-decoration: none;
+    font-size: .92rem;
+    font-weight: 700;
+    display: block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background-color .2s, color .2s;
+  }
 
-        .btn-fechar:hover {
-            background-color: #b80010;
-            transform: scale(1.1);
-        }
+  .menu-lateral ul li a:hover { color: #e60014; background-color: #fff0f1; }
 
-        .banner-comercial .tag-anuncio {
-            display: block;
-            font-size: 9px;
-            color: #888888;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 4px;
-        }
+  /* ---------- ANÚNCIOS QUE DESAPARECEM NO HOVER ---------- */
+  .banner-comercial {
+    position: relative;
+    background-color: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    margin-top: 5px;
+    transition: opacity .3s ease, transform .3s ease;
+  }
 
-        .banner-comercial img {
-            width: 100%;
-            height: 120px;
-            object-fit: cover;
-            border-radius: 4px;
-            display: block;
-            margin: 0 auto 6px auto;
-        }
+  .banner-comercial-wrapper.fechado {
+    opacity: 0;
+    transform: scale(.9);
+    display: none;
+  }
 
-        .banner-comercial a.btn-comercial {
-            display: inline-block;
-            background-color: #333333;
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 11px;
-            font-weight: bold;
-            padding: 5px 10px;
-            border-radius: 4px;
-            transition: background-color 0.2s;
-        }
+  .btn-fechar {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 10;
+    background: #e60014;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 22px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,.25);
+    transition: background-color .2s, transform .15s;
+  }
 
-        .banner-comercial a.btn-comercial:hover {
-            background-color: #e60014;
-        }
+  .btn-fechar:hover { background-color: #b80010; transform: scale(1.1); }
 
-        /* ==========================================
-           CONTEÚDO PRINCIPAL (BOAS-VINDAS)
-           ========================================== */
-        .conteudo-principal {
-            background-color: #fff0f0;
-            border: 1px solid #ffcccc;
-            border-radius: 8px;
-            padding: 40px;
-            text-align: center;
-        }
+  .tag-anuncio {
+    display: inline-block;
+    background-color: #ffe6e8;
+    color: #e60014;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
 
-        .conteudo-principal h2 {
-            color: #e60014;
-            font-size: 28px;
-            margin-bottom: 15px;
-        }
+  .caixa-imagem {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: block;
+    height: 125px;
+    background-color: #fff0f1;
+  }
 
-        .conteudo-principal p {
-            font-size: 16px;
-            color: #555555;
-        }
+  .banner-comercial img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 1;
+    transition: opacity .4s ease, transform .4s ease;
+  }
 
-        /* ==========================================
-           RODAPÉ
-           ========================================== */
-        footer {
-            background-color: #e60014;
-            color: #ffffff;
-            text-align: center;
-            padding: 25px 15px;
-            margin-top: 50px;
-        }
+  /* A imagem desaparece ao passar o cursor no anúncio */
+  .banner-comercial:hover img { opacity: 0; transform: scale(.92); }
 
-        footer p {
-            margin-bottom: 5px;
-        }
+  .texto-oculto {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff0f1;
+    color: #e60014;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+  }
 
-        /* ==========================================
-           RESPONSIVIDADE (CELULARES E TABLETS)
-           ========================================== */
-        @media (max-width: 850px) {
-            .loja-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  .banner-comercial:hover .texto-oculto { opacity: 1; }
+
+  .btn-comercial {
+    display: inline-block;
+    background-color: #e60014;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-top: 8px;
+    transition: background-color .3s ease;
+  }
+
+  .btn-comercial:hover { background-color: #b80010; }
+
+  /* ---------- CONTEÚDO FIXO ---------- */
+  .conteudo-fixo { display: flex; flex-direction: column; gap: 20px; }
+
+  .card-fixo {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  }
+
+  .card-fixo h2 { color: #e60014; font-size: 1.25rem; font-weight: 900; margin-bottom: 10px; }
+  .card-fixo p { font-size: .95rem; color: #444; }
+
+  .grade-vantagens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .vantagem {
+    background-color: #fff0f1;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: .9rem;
+    font-weight: 700;
+    color: #333;
+  }
+
+  .vantagem strong { display: block; color: #e60014; margin-bottom: 4px; }
+
+  /* ---------- RESPONSIVO ---------- */
+  @media (max-width: 860px) {
+    .loja-layout { grid-template-columns: 1fr; }
+    .logo-americanas { font-size: 28px; }
+  }
+</style>
 </head>
 <body>
 
-    <!-- Cabeçalho -->
-    <header>
-        <h1>Lojas Americanas</h1>
-        <p>Seu portal de navegação online!</p>
-    </header>
+<header>
+  <div class="header-container">
+    <a href="#" class="logo-americanas">americanas<span>tudo</span></a>
+    <form class="barra-busca" onsubmit="return false;">
+      <input type="text" placeholder="Busque por produto, marca ou categoria...">
+      <button type="submit">Buscar</button>
+    </form>
+    <p class="subtitulo-topo">a toda hora, em qualquer lugar</p>
+  </div>
+</header>
 
-    <!-- Conteúdo principal da página -->
-    <main>
-        <div class="loja-layout">
-            
-            <!-- Barra Lateral com Menus Dropdown e os 7 Comerciais -->
-            <aside>
-                <!-- Dropdown de Navegação Principal -->
-                <div class="menu-lateral">
-                    <details open>
-                        <summary>Navegação</summary>
-                        <ul>
-                            <li><a href="contatos.html">Contatos</a></li>
-                            <li><a href="sobre.html">Sobre</a></li>
-                            <li><a href="portfolio.html">Portfolio</a></li>
-                            <li><a href="produtos.html">Produtos</a></li>
-                            <li><a href="tabela.html">Tabela</a></li>
-                        </ul>
-                    </details>
-                </div>
+<main>
+  <div class="loja-layout">
 
-                <!-- Comercial 1: Black Friday -->
-                <div class="banner-comercial-wrapper" id="anuncio-1">
-                    <details>
-                        <summary>1. Black Friday</summary>
-                        <div class="banner-comercial">
-                            <button type="button" class="btn-fechar" onclick="fecharAnuncio('anuncio-1')" aria-label="Fechar">&times;</button>
-                            <span class="tag-anuncio">Oferta Especial</span>
-                            <a href="#" target="_blank" rel="noopener">
-                                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimylp5ox_VTwGN9DVYj_D8L6D_c8aQMvHrKektoxPPGr9tR8GpIjw-SXNNAf4pagQGIo6GMVSkW7s9H7qsvzSsYl1CC1GkeWslO7RT3AKrpB8UnT3VQ7NZodGSlOXoALhf4BD-Cm8bKbGK/s1600/red-hot-chili-peppers-com-john-frusciante.jpg" alt="Black Friday">
-                            </a>
-                            <a href="#" class="btn-comercial">Conferir</a>
-                        </div>
-                    </details>
-                </div>
+    <!-- ============ COLUNA ESQUERDA ============ -->
+    <aside>
 
-                <!-- Comercial 2: Cartão Fidelidade -->
-                <div class="banner-comercial-wrapper" id="anuncio-2">
-                    <details>
-                        <summary>2. Cartão da Loja</summary>
-                        <div class="banner-comercial">
-                            <button type="button" class="btn-fechar" onclick="fecharAnuncio('anuncio-2')" aria-label="Fechar">&times;</button>
-                            <span class="tag-anuncio">Patrocinado</span>
-                            <a href="#" target="_blank" rel="noopener">
-                                <img src="https://upload.wikimedia.org/wikipedia/pt/7/75/Mamonas-assassinas.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original" alt="Cartão Fidelidade">
-                            </a>
-                            <a href="#" class="btn-comercial">Peça Já</a>
-                        </div>
-                    </details>
-                </div>
+      <div class="menu-lateral">
+        <details open>
+          <summary>Categorias</summary>
+          <ul>
+            <li><a href="celulares-e-smartphones.html">Celulares e Smartphones</a></li>
+            <li><a href="tv-e-audio.html">TV e Áudio</a></li>
+            <li><a href="eletrodomesticos.html">Eletrodomésticos</a></li>
+            <li><a href="informatica.html">Informática</a></li>
+            <li><a href="casa-e-decoracao.html">Casa e Decoração</a></li>
+            <li><a href="moda-e-acessorios.html">Moda e Acessórios</a></li>
+            <li><a href="mercado.html">Mercado</a></li>
+            <li><a href="livros-e-papelaria.html">Livros e Papelaria</a></li>
+          </ul>
+        </details>
+      </div>
 
-                <!-- Comercial 3: Tecnologia -->
-                <div class="banner-comercial-wrapper" id="anuncio-3">
-                    <details>
-                        <summary>3. Tecnologia</summary>
-                        <div class="banner-comercial">
-                            <button type="button" class="btn-fechar" onclick="fecharAnuncio('anuncio-3')" aria-label="Fechar">&times;</button>
-                            <span class="tag-anuncio">Gadgets</span>
-                            <a href="#" target="_blank" rel="noopener">
-                                <img src="https://yt3.googleusercontent.com/ytc/AIdro_kVg_SVwjTzp8F6GzVigFtZFtS79T1IjCE4dcluefq5mQ=s900-c-k-c0x00ffffff-no-rj" alt="Tecnologia">
-                            </a>
-                            <a href="#" class="btn-comercial">Ver Mais</a>
-                        </div>
-                    </details>
-                </div>
+      <div class="menu-lateral">
+        <details>
+          <summary>Serviços</summary>
+          <ul>
+            <li><a href="#">Retire na Loja</a></li>
+            <li><a href="#">Entrega Expressa</a></li>
+            <li><a href="#">Americanas Pay</a></li>
+            <li><a href="#">Cartão Americanas</a></li>
+            <li><a href="#">Trocas e Devoluções</a></li>
+          </ul>
+        </details>
+      </div>
 
-                <!-- Comercial 4: Moda -->
-                <div class="banner-comercial-wrapper" id="anuncio-4">
-                    <details>
-                        <summary>4. Moda e Estilo</summary>
-                        <div class="banner-comercial">
-                            <button type="button" class="btn-fechar" onclick="fecharAnuncio('anuncio-4')" aria-label="Fechar">&times;</button>
-                            <span class="tag-anuncio">Tendência</span>
-                            <a href="#" target="_blank" rel="noopener">
-                                <img src="https://www.tenhomaisdiscosqueamigos.com/wp-content/uploads/2023/07/10-musicas-charlie-brown-jr.jpg" alt="Moda">
-                            </a>
-                            <a href="#" class="btn-comercial">Explorar</a>
-                        </div>
-                    </details>
-                </div>
+      <div class="menu-lateral">
+        <details>
+          <summary>Institucional</summary>
+          <ul>
+            <li><a href="#">Sobre a Americanas</a></li>
+            <li><a href="#">Trabalhe Conosco</a></li>
+            <li><a href="#">Central de Atendimento</a></li>
+            <li><a href="#">Política de Privacidade</a></li>
+          </ul>
+        </details>
+      </div>
 
-                <!-- Comercial 5: Cuidados Pessoais -->
-                <div class="banner-comercial-wrapper" id="anuncio-5">
-                    <details>
-                        <summary>5. Beleza e Cuidado</summary>
-                        <div class="banner-comercial">
-                            <button type="button" class="btn-fechar" onclick="fecharAnuncio('anuncio-5')" aria-label="Fechar">&times;</button>
-                            <span class="tag-anuncio">Bem-estar</span>
-                            <a href="#" target="_blank" rel="noopener">
-                                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjjT_P9IEIZDLgpoJDCTb0BnCC3W_QlaWtmqRDNY9wopOJ9aXFEWvDxVpqzYR4SvSI3A_0u4v1dMfmKY9BwYh1S79uhkf8PszLBMFlr_DDLTXGJAOH0W6DtLNNdD-0Ejd8uTRHPLg/s1600/Font.jpg" alt="Cuidados Pessoais">
-                            </a>
-                            <a href="#" class="btn-comercial">Comprar</a>
-                        </div>
-                    </details>
-                </div>
+      <!-- ===== ANÚNCIO 1 ===== -->
+      <div class="banner-comercial-wrapper">
+        <details open>
+          <summary>Ofertas do dia</summary>
+          <div class="banner-comercial">
+            <button class="btn-fechar" aria-label="Fechar anúncio">×</button>
+            <span class="tag-anuncio">Publicidade</span>
+            <span class="caixa-imagem">
+              <img src="https://i.redd.it/1f6jiinucq7g1.png" alt="Notebook em promoção">
+              <span class="texto-oculto">
+                Só hoje: até 40% OFF
+                <a href="#" class="btn-comercial">Aproveitar</a>
+              </span>
+            </span>
+            <a href="#" class="btn-comercial">Ver oferta</a>
+          </div>
+        </details>
+      </div>
 
-                <!-- Comercial 6: Casa Inteligente -->
-                <div class="banner-comercial-wrapper" id="anuncio-6">
-                    <details>
-                        <summary>6. Casa e Decoração</summary>
-                        <div class="banner-comercial">
-                            <button type="button" class="btn-fechar" onclick="fecharAnuncio('anuncio-6')" aria-label="Fechar">&times;</button>
-                            <span class="tag-anuncio">Utilidades</span>
-                            <a href="#" target="_blank" rel="noopener">
-                                <img src="https://siteofadown.com/noticias/wp-content/uploads/2021/07/SOAD2001-800x622.jpg" alt="Casa Inteligente">
-                            </a>
-                            <a href="#" class="btn-comercial">Renovar</a>
-                        </div>
-                    </details>
-                </div>
+      <!-- ===== ANÚNCIO 2 ===== -->
+      <div class="banner-comercial-wrapper">
+        <details open>
+          <summary>Celulares</summary>
+          <div class="banner-comercial">
+            <button class="btn-fechar" aria-label="Fechar anúncio">×</button>
+            <span class="tag-anuncio">Publicidade</span>
+            <span class="caixa-imagem">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRQWk71WQLq0D3fxYwH6vWmV-1jT3HiH49yRyq3L9ThHJLFTvtWzK9wqU&s=10" alt="Smartphone em promoção">
+              <span class="texto-oculto">
+                Smartphones em 12x sem juros
+                <a href="#" class="btn-comercial">Aproveitar</a>
+              </span>
+            </span>
+            <a href="#" class="btn-comercial">Ver oferta</a>
+          </div>
+        </details>
+      </div>
 
-                <!-- Comercial 7: Frete Grátis -->
-                <div class="banner-comercial-wrapper" id="anuncio-7">
-                    <details>
-                        <summary>7. Frete Grátis</summary>
-                        <div class="banner-comercial">
-                            <button type="button" class="btn-fechar" onclick="fecharAnuncio('anuncio-7')" aria-label="Fechar">&times;</button>
-                            <span class="tag-anuncio">Logística</span>
-                            <a href="#" target="_blank" rel="noopener">
-                                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c6/Skank_Divulgacao.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original" alt="Frete Grátis">
-                            </a>
-                            <a href="#" class="btn-comercial">Saiba Mais</a>
-                        </div>
-                    </details>
-                </div>
-            </aside>
+      <!-- ===== ANÚNCIO 3 ===== -->
+      <div class="banner-comercial-wrapper">
+        <details open>
+          <summary>Casa e cozinha</summary>
+          <div class="banner-comercial">
+            <button class="btn-fechar" aria-label="Fechar anúncio">×</button>
+            <span class="tag-anuncio">Publicidade</span>
+            <span class="caixa-imagem">
+              <img src="https://external-preview.redd.it/zEQef_08lqfKRb-6pzfrFwNs3mE5Tdel7xtWMF2H3jI.gif?auto=webp&s=ad9416fa087f81912bb222a6e34ee64fa9d1d782" alt="Air fryer em promoção">
+              <span class="texto-oculto">
+                Air fryer com frete grátis
+                <a href="#" class="btn-comercial">Aproveitar</a>
+              </span>
+            </span>
+            <a href="#" class="btn-comercial">Ver oferta</a>
+          </div>
+        </details>
+      </div>
 
-            <!-- Seção de Boas-Vindas à direita -->
-            <section class="conteudo-principal">
-                <h2>Bem-vindo ao Meu Primeiro Push!</h2>
-                <p>Utilize o menu ao lado para navegar entre as páginas e explorar nossos comerciais interativos.</p>
-            </section>
+      <!-- ===== ANÚNCIO 4 ===== -->
+      <div class="banner-comercial-wrapper">
+        <details open>
+          <summary>Moda</summary>
+          <div class="banner-comercial">
+            <button class="btn-fechar" aria-label="Fechar anúncio">×</button>
+            <span class="tag-anuncio">Publicidade</span>
+            <span class="caixa-imagem">
+              <img src="https://i.pinimg.com/736x/52/da/b3/52dab31d96fd83f1f16b33216af5ee1d.jpg" alt="Roupas em promoção">
+              <span class="texto-oculto">
+                Moda com 30% OFF
+                <a href="#" class="btn-comercial">Aproveitar</a>
+              </span>
+            </span>
+            <a href="#" class="btn-comercial">Ver oferta</a>
+          </div>
+        </details>
+      </div>
 
+      <!-- ===== ANÚNCIO 5 ===== -->
+      <div class="banner-comercial-wrapper">
+        <details open>
+          <summary>Mercado</summary>
+          <div class="banner-comercial">
+            <button class="btn-fechar" aria-label="Fechar anúncio">×</button>
+            <span class="tag-anuncio">Publicidade</span>
+            <span class="caixa-imagem">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcTxRd2jkxqJn2kozVxx0uibCM2Tmf1sZyHIwjFmgGIA&s=10" alt="Cesta de mercado">
+              <span class="texto-oculto">
+                Mercado com R$ 30 de desconto
+                <a href="#" class="btn-comercial">Aproveitar</a>
+              </span>
+            </span>
+            <a href="#" class="btn-comercial">Ver oferta</a>
+          </div>
+        </details>
+      </div>
+
+    </aside>
+
+    <!-- ============ CONTEÚDO FIXO ============ -->
+    <section class="conteudo-fixo">
+
+      <div class="card-fixo">
+        <h2>Bem-vindo à Americanas</h2>
+        <p>
+          Tudo o que você precisa, a toda hora, em qualquer lugar. Milhares de produtos
+          com entrega rápida para todo o Brasil, preços baixos e parcelamento no
+          Cartão Americanas.
+        </p>
+      </div>
+
+      <div class="card-fixo">
+        <h2>Por que comprar aqui</h2>
+        <div class="grade-vantagens">
+          <div class="vantagem"><strong>Entrega rápida</strong>Receba em até 24h nas principais capitais.</div>
+          <div class="vantagem"><strong>Retire na loja</strong>Compre online e retire em uma unidade próxima.</div>
+          <div class="vantagem"><strong>Parcele sem susto</strong>Em até 12x no Cartão Americanas.</div>
+          <div class="vantagem"><strong>Troca fácil</strong>Até 7 dias para desistir da compra.</div>
         </div>
-    </main>
+      </div>
 
-    <!-- Rodapé -->
-    <footer>
-        <p>&copy; 2026 Lojas Americanas - Projeto de Aprendizado.</p>
-    </footer>
+      <div class="card-fixo">
+        <h2>Destaques da semana</h2>
+        <p>
+          Smartphones, notebooks, air fryers e itens de mercado com descontos que
+          chegam a 40%. As ofertas são válidas enquanto durarem os estoques.
+        </p>
+      </div>
 
-    <!-- Script para fechar os comerciais com o botão X -->
-    <script>
-        function fecharAnuncio(idElemento) {
-            const elemento = document.getElementById(idElemento);
-            if (elemento) {
-                elemento.classList.add('fechado');
-            }
-        }
-    </script>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  // Cada botão X fecha apenas o seu próprio bloco de anúncio
+  document.querySelectorAll('.btn-fechar').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      btn.closest('.banner-comercial-wrapper').classList.add('fechado');
+    });
+  });
+</script>
 
 </body>
 </html>

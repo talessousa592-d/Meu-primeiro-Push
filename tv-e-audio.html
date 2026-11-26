@@ -357,6 +357,81 @@
         }
 
         /* ==========================================
+           CARRINHO
+           ========================================== */
+        .barra-carrinho {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 900;
+            background-color: #e60014;
+            color: #ffffff;
+            border: none;
+            border-radius: 30px;
+            padding: 14px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        .barra-carrinho:hover {
+            background-color: #b80010;
+        }
+
+        .contador {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #e60014;
+            border-radius: 12px;
+            padding: 0 8px;
+            margin-left: 6px;
+            font-size: 13px;
+        }
+
+        .painel-carrinho {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 300px;
+            max-height: 60vh;
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #ffcccc;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            z-index: 901;
+            display: none;
+        }
+
+        .painel-carrinho.aberto {
+            display: block;
+        }
+
+        .painel-carrinho h3 {
+            color: #e60014;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .item-carrinho {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .total-carrinho {
+            margin-top: 12px;
+            font-weight: bold;
+            color: #333333;
+            font-size: 15px;
+        }
+
+        /* ==========================================
            SEÇÃO DE OFERTAS ESPECIAIS
            ========================================== */
         .secao-ofertas {
@@ -414,7 +489,7 @@
             }
         }
 
-        @media (max-width: 480px) {     
+        @media (max-width: 480px) {
             header h1 {
                 font-size: 25px;
             }
@@ -429,6 +504,10 @@
 
             main {
                 padding: 0 12px;
+            }
+
+            .painel-carrinho {
+                width: calc(100% - 40px);
             }
         }
     </style>
@@ -462,10 +541,10 @@
     <!-- Conteúdo principal -->
     <main>
         <div class="loja-layout">
-            
+
             <!-- Barra Lateral Retrátil (Dropdowns) -->
             <div class="filtros-sidebar">
-                
+
                 <!-- Dropdown Categorias -->
                 <aside>
                     <details open>
@@ -491,12 +570,212 @@
                     </details>
                 </aside>
 
-                <!-- Dropdown Anúncio Comercial 1 -->
+                <!-- Anúncio Comercial 1 -->
                 <div class="banner-comercial-wrapper" id="anuncio-1">
-                    <details>
+                    <details open>
                         <summary>Patrocinado</summary>
                         <div class="banner-comercial">
                             <button type="button" class="btn-fechar" onclick="fecharAnuncio('anuncio-1')" aria-label="Fechar anúncio">&times;</button>
                             <span class="tag-anuncio">Tecnologia</span>
                             <a href="#" target="_blank" rel="noopener">
-                                <img src="https://via.placeholder.com/250x150.png?text=Promoção+Tecnologia" alt="Promoção de Tecnologia">e
+                                <img src="https://picsum.photos/seed/tech/250/150" alt="Promoção de Tecnologia">
+                            </a>
+                            <a href="#" class="btn-comercial">Ver ofertas</a>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Anúncio Comercial 2 -->
+                <div class="banner-comercial-wrapper" id="anuncio-2">
+                    <details open>
+                        <summary>Patrocinado</summary>
+                        <div class="banner-comercial">
+                            <button type="button" class="btn-fechar" onclick="fecharAnuncio('anuncio-2')" aria-label="Fechar anúncio">&times;</button>
+                            <span class="tag-anuncio">video-games</span>
+                            <a href="#" target="_blank" rel="noopener">
+                                <img src="https://picsum.photos/seed/beleza/250/150" alt="Promoção de Beleza">
+                            </a>
+                            <a href="#" class="btn-comercial">Ver ofertas</a>
+                        </div>
+                    </details>
+                </div>
+
+            </div>
+
+            <!-- Grade de produtos -->
+            <section class="conteudo-produtos" id="produtos">
+                <h2>Destaques</h2>
+
+                <div class="produtos">
+
+                    <!-- PRODUTO 1 -->
+                    <article class="produto">
+                        <img src="https://cdn.awsli.com.br/1500x1500/35/35541/produto/379680507/56000aef23f04009951110bae6cf5d65-twsdd8h4hk.jpg" alt="Fone de ouvido bluetooth">
+                        <h3>Fone Bluetooth</h3>
+                        <p class="descricao">Som estéreo, bateria de 20h e microfone integrado.</p>
+                        <p class="preco">R$ 89,90</p>
+                        <button type="button"
+                                data-nome="Fone Bluetooth"
+                                data-preco="89.90"
+                                onclick="adicionarAoCarrinho(this)">
+                            Adicionar ao carrinho
+                        </button>
+                    </article>
+
+                    <!-- PRODUTO 2 -->
+                    <article class="produto">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_808261-MLA99501199456_112025-O.webp" alt="console">
+                        <h3>Playstation 5</h3>
+                        <p class="descricao">Console de última geração com desempenho excepcional.</p>
+                        <p class="preco">R$ 149,90</p>
+                        <button type="button"
+                                data-nome="Playstation 5"
+                                data-preco="149.90"
+                                onclick="adicionarAoCarrinho(this)">
+                            Adicionar ao carrinho
+                        </button>
+                    </article>
+
+                    <!-- PRODUTO 3 -->
+                    <article class="produto">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBA7R4ZF0yRlZk8MimJUj9nmnDLu_v9rMoBygx_ne3ag&s=10" alt="Televisão 40 polegadas">
+                        <h3>Televisão 40 polegadas</h3>
+                        <p class="descricao">TV com tecnologia OLED.</p>
+                        <p class="preco">R$ 29,90</p>
+                        <button type="button"
+                                data-nome="Televisão 40 polegadas"
+                                data-preco="29.90"
+                                onclick="adicionarAoCarrinho(this)">
+                            Adicionar ao carrinho
+                        </button>
+                    </article>
+
+                    <!-- PRODUTO 4 -->
+                    <article class="produto">
+                        <img src="https://www.harmanaudio.com.br/dw/image/v2/BFND_PRD/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe154c3b4/LS_JBL_BOOMBOX_4_HERO_BLACK_0019_x4.png?sw=535&sh=535" alt="Caixa de som portátil">
+                        <h3>Caixa de Som Portátil</h3>
+                        <p class="descricao">Bluetooth 5.0, resistente a respingos, 12h de som.</p>
+                        <p class="preco">R$ 199,90</p>
+                        <button type="button"
+                                data-nome="Caixa de Som Portátil"
+                                data-preco="199.90"
+                                onclick="adicionarAoCarrinho(this)">
+                            Adicionar ao carrinho
+                        </button>
+                    </article>
+
+                    <!-- PRODUTO 5 -->
+                    <article class="produto">
+                        <img src="https://static.wikia.nocookie.net/ben10/images/0/0f/Omnitrix_%28Ben_10%29.png/revision/latest/scale-to-width/360?cb=20260510014455&path-prefix=pt" alt="Relógio de pulso">
+                        <h3>Relógio Digital</h3>
+                        <p class="descricao">À prova d'água, mostrador em LED e pulseira de silicone.</p>
+                        <p class="preco">R$ 59,90</p>
+                        <button type="button"
+                                data-nome="Relógio Digital"
+                                data-preco="59.90"
+                                onclick="adicionarAoCarrinho(this)">
+                            Adicionar ao carrinho
+                        </button>
+                    </article>
+
+                    <!-- PRODUTO 6 -->
+                    <article class="produto">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_639067-MLA114816196520_082026-O.webp" alt="Kit de cuidados pessoais">
+                        <h3>Grand Theft Auto VI</h3>
+                        <p class="descricao">GTA VI.</p>
+                        <p class="preco">R$ 20,00</p>
+                        <button type="button"
+                                data-nome="Grand Theft Auto VI"
+                                data-preco="20.00"
+                                onclick="adicionarAoCarrinho(this)">
+                            Adicionar ao carrinho
+                        </button>
+                    </article>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Seção de ofertas -->
+        <section class="secao-ofertas" id="ofertas">
+            <h2>Ofertas Especiais</h2>
+            <p>Descontos de até 40% em produtos selecionados. Aproveite enquanto durar o estoque!</p>
+        </section>
+    </main>
+
+    <!-- Carrinho -->
+    <button type="button" class="barra-carrinho" onclick="alternarCarrinho()">
+        🛒 Carrinho <span class="contador" id="contador">0</span>
+    </button>
+
+    <div class="painel-carrinho" id="painelCarrinho">
+        <h3>Seu carrinho</h3>
+        <div id="listaCarrinho"><p class="descricao">Carrinho vazio.</p></div>
+        <p class="total-carrinho" id="totalCarrinho">Total: R$ 0,00</p>
+    </div>
+
+    <!-- Rodapé -->
+    <footer id="contato">
+        <h2>Lojas Americanas</h2>
+        <p>Atendimento: <a href="mailto:contato@americanas.com.br">contato@americanas.com.br</a></p>
+        <p>&copy; 2026 Lojas Americanas. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // ---------- Fechar anúncios ----------
+        function fecharAnuncio(id) {
+            document.getElementById(id).classList.add('fechado');
+        }
+
+        // ---------- Carrinho ----------
+        const carrinho = [];
+
+        function adicionarAoCarrinho(botao) {
+            const nome = botao.dataset.nome;
+            const preco = parseFloat(botao.dataset.preco);
+
+            const existente = carrinho.find(item => item.nome === nome);
+            if (existente) {
+                existente.qtd++;
+            } else {
+                carrinho.push({ nome: nome, preco: preco, qtd: 1 });
+            }
+
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const lista = document.getElementById('listaCarrinho');
+            const contador = document.getElementById('contador');
+            const totalEl = document.getElementById('totalCarrinho');
+
+            const totalItens = carrinho.reduce((soma, item) => soma + item.qtd, 0);
+            const totalValor = carrinho.reduce((soma, item) => soma + item.preco * item.qtd, 0);
+
+            contador.textContent = totalItens;
+            totalEl.textContent = 'Total: ' + totalValor.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+
+            if (carrinho.length === 0) {
+                lista.innerHTML = '<p class="descricao">Carrinho vazio.</p>';
+                return;
+            }
+
+            lista.innerHTML = carrinho.map(item => `
+                <div class="item-carrinho">
+                    <span>${item.qtd}x ${item.nome}</span>
+                    <strong>${(item.preco * item.qtd).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</strong>
+                </div>
+            `).join('');
+        }
+
+        function alternarCarrinho() {
+            document.getElementById('painelCarrinho').classList.toggle('aberto');
+        }
+    </script>
+
+</body>
+</html>
